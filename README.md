@@ -6,15 +6,17 @@ Upload a messy sales spreadsheet and match its columns to a clean order table.
 2. **Gemini or Ollama** can suggest matches for the unclear columns only.
 3. **You approve** every AI suggestion, then download the mapping.
 4. **Check the data** for bad phone numbers, duplicates and missing values. This uses no AI and changes nothing.
-5. **Import** the rows into a local SQLite database. Rows with errors or duplicates are left out unless you tick them,
+5. **Import** the rows into a database: a local SQLite file, or Turso online. Rows with errors or duplicates are left out unless you tick them,
    and rows missing a required value can't be imported.
 6. **Undo** any import with one click. Only the rows from that import are removed.
 
 Dates are stored as written, because 05/04/2025 can mean April or May. Quantities and prices are turned into numbers
 only when that is certain.
 
-**Online demo:** the app has no sign-in yet, so on Vercel it uses rules only and stores nothing. Uploaded files are checked in
-memory and forgotten. Run it on your own computer to use Gemini or Ollama and the database.
+**Online:** there is no sign-in, so each browser gets its own private import list, kept in a free Turso database. Imports older
+than a day are erased the next time anyone opens their list or imports a file. One import can have up to 5,000 rows, and each
+visitor gets 10 imports a day. Uploaded files themselves are never stored. The online copy matches columns with rules only; run
+the app on your own computer to use Gemini or Ollama. Without a database (`TURSO_DATABASE_URL`), the online copy stores nothing.
 
 ## Run it
 
@@ -63,7 +65,8 @@ the same author wrote the rules and the cases. Use real public files before quot
 - `backend/app/providers.py`: Gemini, Ollama and masking
 - `backend/app/mapper.py`: how rules and AI are combined
 - `backend/app/checks.py`: bad phones, duplicates and missing values
-- `backend/app/storage.py`: the database, import and undo. Data is kept in `backend/orders.sqlite`
+- `backend/app/storage.py`: the database, import and undo. Locally, data is kept in `backend/orders.sqlite`
+- `backend/app/turso.py`, `visitors.py`: the online database, and keeping each visitor's imports private
 - `frontend/app/page.tsx`: the review screen
 
 ## Real-file accuracy test (in progress)

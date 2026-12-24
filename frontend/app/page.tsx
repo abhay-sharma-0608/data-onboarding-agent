@@ -10,6 +10,7 @@ type Config = {
   providers: Record<"gemini" | "ollama", { available: boolean; model: string }>;
   max_upload_mb: number;
   demo: boolean;
+  online: boolean;
 };
 type Mapping = {
   column_id: number;
@@ -290,6 +291,7 @@ export default function Home() {
         </fieldset>
       )}
       {config?.demo && <p className="hint">Online demo. Your file is checked and then forgotten. Please use sample data only.</p>}
+      {config?.online && !config.demo && <p className="hint">Only this browser can see your imports, and they are erased after a day. Please use sample data only.</p>}
       {provider === "gemini" && (
         <p className="hint">
           Unclear column names and a few sample values go to Google, which may use free-tier data to improve its
@@ -453,7 +455,7 @@ export default function Home() {
         <section>
           <h2>Imports</h2>
           <p>{history.total_rows.toLocaleString()}{" "}
-            {config?.demo ? "rows in this demo. Nothing is stored, so reloading the page clears the list." : "rows in the database on this computer."}</p>
+            {config?.demo ? "rows in this demo. Nothing is stored, so reloading the page clears the list." : config?.online ? "rows in your private list." : "rows in the database on this computer."}</p>
           <div className="table-wrap">
             <table>
               <thead><tr><th>File</th><th>Imported</th><th>Left out</th><th>When</th><th>Undo</th></tr></thead>

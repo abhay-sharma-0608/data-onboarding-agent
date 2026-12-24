@@ -2,10 +2,11 @@ import hashlib
 import json
 from typing import Annotated, Literal
 
-from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, UploadFile
+from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, Request, Response, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 
-from . import storage
+from . import storage, turso, visitors
 from .checks import MappingError, check_table, read_records
 from .config import settings
 from .mapper import map_table
@@ -24,6 +25,12 @@ app.add_middleware(
 )
 
 
+@app.exception_handler(turso.DatabaseError)
+def database_down(request, error) -> JSONResponse:
+    print("Database problem:", error)  # for the server's log
+    return JSONResponse({"detail": "The database isn't answering. Please try again in a minute."}, 503)
+
+
 @app.get("/api/config")
 def config() -> dict:
     return {
@@ -31,12 +38,14 @@ def config() -> dict:
         "providers": {n: {"available": p.available(), "model": p.model} for n, p in PROVIDERS.items()},
         "max_upload_mb": settings.max_upload_mb,
         "demo": settings.demo,
+        "online": settings.vercel,
     }
 
 
 def own_page_only(origin: Annotated[str | None, Header()] = None) -> None:
     """Stop other websites open in the same browser from changing the local database."""
-    if not settings.demo and origin and origin not in ORIGINS:  # the demo has no database to protect
+    # Online, the visitor cookie does this job: browsers don't send it along from other websites.
+    if not settings.vercel and origin and origin not in ORIGINS:
         raise HTTPException(403, "This page isn't allowed to change the database.")
 
 
@@ -76,12 +85,15 @@ def create_checks(file: Annotated[UploadFile, File()], mapping: Annotated[str, F
 
 
 @app.get("/api/imports")
-def list_imports() -> dict:
-    return {"total_rows": 0, "imports": []} if settings.demo else storage.history()
+def list_imports(request: Request) -> dict:
+    owner = visitors.known(request)
+    return {"total_rows": 0, "imports": []} if settings.demo or owner is None else storage.history(owner)
 
 
 @app.post("/api/imports", status_code=201, dependencies=[Depends(own_page_only)])
 def create_import(
+    request: Request,
+    response: Response,
     file: Annotated[UploadFile, File()],
     mapping: Annotated[str, Form(max_length=20_000)],
     include_rows: Annotated[str, Form(max_length=200_000)] = "[]",
@@ -113,16 +125,19 @@ def create_import(
     headers = {c.id: c.header for c in table.columns}
     try:
         return storage.save_import(file.filename or "file", digest, {headers[c]: f for c, f in chosen.items()},
-                                   rows, len(table.rows) - len(rows))
+                                   rows, len(table.rows) - len(rows), visitors.get(request, response), visitors.network(request))
     except storage.ImportConflict as e:
         raise HTTPException(409, str(e)) from e
+    except storage.LimitReached as e:
+        raise HTTPException(429, str(e)) from e
 
 
 @app.post("/api/imports/{import_id}/undo", dependencies=[Depends(own_page_only)])
-def undo(import_id: int) -> dict:
+def undo(import_id: int, request: Request) -> dict:
     if settings.demo:
         raise HTTPException(404, "The online demo stores nothing.")
     try:
-        return storage.undo_import(import_id)
+        owner = visitors.known(request)
+        return storage.undo_import(import_id, "nobody" if owner is None else owner)
     except storage.ImportConflict as e:
         raise HTTPException(409, str(e)) from e

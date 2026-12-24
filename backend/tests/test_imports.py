@@ -1,7 +1,10 @@
 import json
+import os
 import sqlite3
+import threading
 
 import pytest
+import turso_stand_in
 from fastapi.testclient import TestClient
 
 from app import storage
@@ -22,6 +25,16 @@ A4,05/04/2025,Ravi,N/A,Salt,3 kg,20.5
 @pytest.fixture(autouse=True)
 def database(tmp_path, monkeypatch):
     monkeypatch.setattr(settings, "database_path", str(tmp_path / "test.sqlite"))
+    monkeypatch.setattr(settings, "turso_database_url", "")
+    if os.environ.get("TEST_TURSO"):  # run every test through the online database's code
+        use_turso(tmp_path, monkeypatch)
+
+
+def use_turso(tmp_path, monkeypatch):
+    server = turso_stand_in.start(str(tmp_path / "online.sqlite"))
+    monkeypatch.setattr(settings, "turso_database_url", f"http://127.0.0.1:{server.server_port}")
+    monkeypatch.setattr(settings, "turso_auth_token", "test-token")
+    return server
 
 
 def send(text=FILE, include="[]", mapping=MAP, **kw):
@@ -94,8 +107,11 @@ def test_a_failed_undo_keeps_the_rows():
     send()
     with storage._db() as db:
         db.execute("CREATE TRIGGER stop BEFORE DELETE ON orders BEGIN SELECT RAISE(ABORT, 'no'); END")
-    with pytest.raises(sqlite3.IntegrityError):
-        client.post("/api/imports/1/undo")
+    if os.environ.get("TEST_TURSO"):
+        assert client.post("/api/imports/1/undo").status_code == 503
+    else:
+        with pytest.raises(sqlite3.IntegrityError):
+            client.post("/api/imports/1/undo")
     past = client.get("/api/imports").json()
     assert past["total_rows"] == 2 and past["imports"][0]["undone_at"] is None
 
@@ -119,6 +135,7 @@ def test_nothing_to_import():
 
 def test_online_demo_stores_nothing(monkeypatch):
     monkeypatch.setattr(settings, "vercel", True)
+    monkeypatch.setattr(settings, "turso_database_url", "")
     monkeypatch.setattr(storage, "_db", lambda: pytest.fail("the demo opened the database"))
     res = send(headers={"Origin": "https://demo.vercel.app"})
     assert res.status_code == 201
@@ -127,3 +144,108 @@ def test_online_demo_stores_nothing(monkeypatch):
     assert client.get("/api/imports").json() == {"total_rows": 0, "imports": []}
     assert client.post("/api/imports/1/undo").status_code == 404
     assert client.get("/api/config").json()["demo"] is True
+
+
+# --- online, with a database
+
+@pytest.fixture
+def online(tmp_path, monkeypatch):
+    monkeypatch.setattr(settings, "vercel", True)
+    return use_turso(tmp_path, monkeypatch)
+
+
+def visitor(address="9.9.9.9"):
+    return TestClient(app, base_url="https://demo.vercel.app", headers={"x-vercel-forwarded-for": address})
+
+
+def put(who, text=FILE, **kw):
+    return who.post("/api/imports", files={"file": ("a.csv", text.encode())}, data={"mapping": json.dumps(MAP), "include_rows": "[]"}, **kw)
+
+
+def test_online_each_browser_has_its_own_imports(online):
+    a, b = visitor(), visitor()
+    res = put(a)
+    cookie = res.headers["set-cookie"].lower()
+    assert res.status_code == 201 and all(w in cookie for w in ("httponly", "secure", "samesite=strict"))
+    number = res.json()["id"]
+    assert a.get("/api/imports").json()["total_rows"] == 2
+    assert b.get("/api/imports").json() == {"total_rows": 0, "imports": []}
+    assert b.post(f"/api/imports/{number}/undo").status_code == 409
+    assert put(b).status_code == 201  # the same file is fine for someone else
+    assert b.post(f"/api/imports/{number}/undo").status_code == 409
+    assert put(a).status_code == 409
+    assert a.post(f"/api/imports/{number}/undo").json()["removed"] == 2
+    assert a.get("/api/imports").json()["total_rows"] == 0 and b.get("/api/imports").json()["total_rows"] == 2
+    assert online.streams == {}  # no connection is left open
+    assert a.get("/api/config").json()["demo"] is False
+
+
+def test_online_imports_are_erased_after_a_day(online):
+    a = visitor()
+    put(a)
+    with storage._db() as db:
+        db.execute("UPDATE imports SET created_at = '2020-01-01T00:00:00+00:00'")
+    assert put(visitor(), FILE.replace("Asha", "Neha")).status_code == 201
+    assert a.get("/api/imports").json() == {"total_rows": 0, "imports": []}
+    with storage._db() as db:
+        assert db.execute("SELECT COUNT(*) FROM orders").fetchone()[0] == 2
+
+
+def test_local_imports_are_never_erased():
+    send()
+    with storage._db() as db:
+        db.execute("UPDATE imports SET created_at = '2020-01-01T00:00:00+00:00'")
+    assert client.get("/api/imports").json()["total_rows"] == 2
+
+
+def test_online_limits(online, monkeypatch):
+    monkeypatch.setattr(settings, "visitor_imports", 2)
+    monkeypatch.setattr(settings, "network_imports", 3)
+    text = lambda n: FILE.replace("Asha", f"Name{n}")
+    a = visitor()
+    first = put(a, text(1)).json()["id"]
+    a.post(f"/api/imports/{first}/undo")  # undoing doesn't give an import back
+    assert [put(a, text(n)).status_code for n in (2, 3)] == [201, 429]
+    assert [put(visitor(), text(4)).status_code for _ in range(2)] == [201, 429]  # clearing cookies
+    assert put(visitor("8.8.8.8")).status_code == 201
+    monkeypatch.setattr(settings, "daily_rows", 9)
+    assert "limit for today" in put(visitor("7.7.7.7")).json()["detail"]
+    monkeypatch.setattr(settings, "max_import_rows", 1)
+    assert "up to 1 rows" in put(visitor("6.6.6.6")).json()["detail"]
+
+
+def test_online_limit_holds_when_sent_at_the_same_moment(online, monkeypatch):
+    a = visitor()
+    put(a)
+    monkeypatch.setattr(settings, "visitor_imports", 3)
+    codes = []
+    threads = [threading.Thread(target=lambda n=n: codes.append(put(a, FILE.replace("Asha", f"N{n}")).status_code)) for n in range(6)]
+    [t.start() for t in threads], [t.join() for t in threads]
+    assert sorted(codes) == [201] * 2 + [429] * 4
+
+
+def test_a_large_file_is_stored_whole(online):
+    head = FILE.splitlines()[0]
+    text = head + "\n" + "\n".join(f"B{n},05/04/2025,Asha,{9000000000 + n},Rice,{n},1.5" for n in range(1, 1301))
+    a = visitor()
+    assert put(a, text).json()["row_count"] == 1300
+    with storage._db() as db:
+        assert tuple(db.execute("SELECT COUNT(*), SUM(quantity), SUM(total_amount), MAX(source_row) FROM orders").fetchone()) == (1300, 845650, 1950.0, 1301)
+
+
+def test_database_down_is_a_clear_message(monkeypatch):
+    monkeypatch.setattr(settings, "turso_database_url", "http://127.0.0.1:9")
+    assert client.get("/api/imports").status_code == 503 and client.get("/api/config").status_code == 200
+
+
+def test_a_database_from_the_older_version_still_works(monkeypatch):
+    monkeypatch.setattr(settings, "turso_database_url", "")
+    old = sqlite3.connect(settings.database_path)
+    old.execute("""CREATE TABLE imports (id INTEGER PRIMARY KEY AUTOINCREMENT, filename TEXT NOT NULL, file_hash TEXT NOT NULL,
+        mapping TEXT NOT NULL, row_count INTEGER NOT NULL, skipped_count INTEGER NOT NULL, created_at TEXT NOT NULL, undone_at TEXT)""")
+    old.execute("CREATE UNIQUE INDEX one_active_import ON imports (file_hash) WHERE undone_at IS NULL")
+    old.execute("INSERT INTO imports VALUES (1, 'old.csv', 'x', '{}', 0, 0, '2026-01-01T00:00:00+00:00', NULL)")
+    old.commit()
+    old.close()
+    assert send().status_code == 201 and send().status_code == 409
+    assert [i["filename"] for i in client.get("/api/imports").json()["imports"]] == ["a.csv", "old.csv"]

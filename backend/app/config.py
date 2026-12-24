@@ -12,16 +12,23 @@ class Settings(BaseSettings):
     allowed_origins: str = "http://localhost:3000"
     cache_path: str = "cache.sqlite"
     database_path: str = "orders.sqlite"
+    turso_database_url: str = ""  # the online database; empty means the local file above
+    turso_auth_token: str = ""
     max_upload_mb: int = 5
+    # Online limits, counted over 24 hours
+    max_import_rows: int = 5000
+    visitor_imports: int = 10
+    network_imports: int = 30  # one internet connection, so a classroom or office can share it
+    daily_rows: int = 50_000  # everyone together
     vercel: bool = False  # Vercel sets VERCEL=1
 
     @property
     def demo(self) -> bool:
-        """Online there is no sign-in and no lasting disk, so imports are checked but never stored."""
-        return self.vercel
+        """Online without a database there is no lasting disk, so imports are checked but never stored."""
+        return self.vercel and not self.turso_database_url
 
 
 settings = Settings()
-if settings.demo:
+if settings.vercel:
     settings.cache_path = "/tmp/cache.sqlite"  # the only writable folder there
     settings.max_upload_mb = 4  # Vercel refuses requests over 4.5 MB
