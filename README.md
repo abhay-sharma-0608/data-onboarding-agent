@@ -67,7 +67,7 @@ the same author wrote the rules and the cases. Use real public files before quot
 - `backend/app/checks.py`: bad phones, duplicates and missing values
 - `backend/app/storage.py`: the database, import and undo. Locally, data is kept in `backend/orders.sqlite`
 - `backend/app/turso.py`, `visitors.py`: the online database, and keeping each visitor's imports private
-- `frontend/app/page.tsx`: the review screen
+- `frontend/app/page.tsx`: the steps, with one file for each screen beside it
 
 ## Real-file accuracy test (in progress)
 

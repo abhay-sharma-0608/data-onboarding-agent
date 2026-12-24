@@ -124,7 +124,7 @@ def parse(filename: str, data: bytes) -> Table:
 
     h = _find_header(rows)
     if h:
-        notes.append(f"Skipped {h} row(s) above the header.")
+        notes.append(f"Skipped {h} row{'s' if h > 1 else ''} above the header.")
     numbered = [(n, r) for n, r in enumerate(rows[h + 1:], h + 2) if any(r)]
     body = [r for _, r in numbered]
     if not body:
