@@ -1,0 +1,9 @@
+Demo Distributors - Branch 2 Sales Register,,,,,,,,,
+,,,,,,,,,
+Bill No,Dt,Party,Mob No,Citty,PIN,Maal,Kitna,Rate,Amt
+B-101,05/04/2025,Gupta Stores,9876543210,Gurugram,122001,Basmati Rice 5kg,10,450,"4,500"
+B-102,06/04/2025,Verma & Sons,+91 91234 56789,Jaipur,302001,Toor Dal 1kg,4,160,640
+B-103,8-Apr-25,Om Agencies,98111 12222,Delhi,110001,Sugar 1kg,25,45,"1,125"
+B-102,06/04/2025,Verma & Sons,91234 56789,Jaipur,302001,Toor Dal 1kg,4,160,640
+B-104,09/04/2025,Khan General Store,98765432,Lucknow,226001,Atta 10kg,6,420,"2,520"
+B-105,10/04/2025,,9988776655,Pune,411001,Tea 500g,,240,"1,200"

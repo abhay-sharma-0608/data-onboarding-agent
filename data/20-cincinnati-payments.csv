@@ -1,0 +1,31 @@
+fiscal_year,acct_period,dept_code,dept_desc,fund_code,fund_desc,exp_acct_cat,exp_acct_cat_desc,trans_id,trans_line_no,record_date,check_no,amount,vendor_name
+2027,4,202,"Parks, Operations & Facility Mgmt",430,Parks Private Endowment,7398,Building Equipment Parts,AD134CHK2027004306,2,2026-10-29T00:00:00.000,000000000714286,10.53,WINSTEL CONTROLS INC.
+2027,4,202,"Parks, Operations & Facility Mgmt",332,Krohn Conservatory,7394,Filter Media,AD134CHK2027004307,1,2026-10-29T00:00:00.000,000000000714288,7068.01,SiteOne Landscape Supply
+2027,4,101,City Manager's Office,763,Urban Redev Tax Incrmt Equivlt II,7289,Expert Services-Noc,AD134CHK2027004314,1,2026-10-29T00:00:00.000,000000000714299,86820.32,Messer Inc.
+2027,4,460,MSD Div Of Industrial Waste,701,Metropolitan Sewer District,7342,Laboratory Supplies,AD134CHK2027004308,1,2026-10-29T00:00:00.000,000000000714290,1860.56,IDEXX Distribution Inc
+2027,4,460,MSD Div Of Industrial Waste,701,Metropolitan Sewer District,7342,Laboratory Supplies,AD134CHK2027004308,2,2026-10-29T00:00:00.000,000000000714290,320.13,IDEXX Distribution Inc
+2027,4,091,Enterprise Technology Solutions,758,Income Tax PIF,7383,Technical Equipment Parts,AD134CHK2027004313,2,2026-10-29T00:00:00.000,000000000714297,56742.73,"DG Investment Intermediate Holdings 2, INC."
+2027,4,091,Enterprise Technology Solutions,980,Capital Projects,7626,"Computer Equipment> $5,000",AD134CHK2027004313,1,2026-10-29T00:00:00.000,000000000714297,7511.25,"DG Investment Intermediate Holdings 2, INC."
+2027,4,442,MSD Millcreek Section,701,Metropolitan Sewer District,7361,Mechanical And Plant Supplies,AD134CHK2027004312,1,2026-10-29T00:00:00.000,000000000714296,76500,"US Fabrics, Inc"
+2027,4,265,Primary Health Care - H.C.,446,Health Network,7341,Medical And Surgical Supplies,AD134CHK2027004257,58,2026-10-29T00:00:00.000,000000000714275,3.28,"Cardinal Health 411, Inc."
+2027,4,265,Primary Health Care - H.C.,446,Health Network,7341,Medical And Surgical Supplies,AD134CHK2027004257,57,2026-10-29T00:00:00.000,000000000714275,1.12,"Cardinal Health 411, Inc."
+2027,4,265,Primary Health Care - H.C.,446,Health Network,7341,Medical And Surgical Supplies,AD134CHK2027004257,56,2026-10-29T00:00:00.000,000000000714275,5370.13,"Cardinal Health 411, Inc."
+2027,4,265,Primary Health Care - H.C.,446,Health Network,7341,Medical And Surgical Supplies,AD134CHK2027004257,55,2026-10-29T00:00:00.000,000000000714275,5.8,"Cardinal Health 411, Inc."
+2027,4,265,Primary Health Care - H.C.,446,Health Network,7341,Medical And Surgical Supplies,AD134CHK2027004257,54,2026-10-29T00:00:00.000,000000000714275,9.05,"Cardinal Health 411, Inc."
+2027,4,265,Primary Health Care - H.C.,446,Health Network,7341,Medical And Surgical Supplies,AD134CHK2027004257,53,2026-10-29T00:00:00.000,000000000714275,15.06,"Cardinal Health 411, Inc."
+2027,4,265,Primary Health Care - H.C.,446,Health Network,7341,Medical And Surgical Supplies,AD134CHK2027004257,52,2026-10-29T00:00:00.000,000000000714275,105.42,"Cardinal Health 411, Inc."
+2027,4,265,Primary Health Care - H.C.,446,Health Network,7341,Medical And Surgical Supplies,AD134CHK2027004257,51,2026-10-29T00:00:00.000,000000000714275,9.81,"Cardinal Health 411, Inc."
+2027,4,161,"Comm Dvlp, Office Of The Director",050,General,7451,"Refunds, Awards, Indemnities",AD134CHK2027004185,1,2026-10-29T00:00:00.000,000000000714256,1000,Paxton Avenue Properties LLC
+2027,4,161,"Comm Dvlp, Office Of The Director",050,General,7451,"Refunds, Awards, Indemnities",AD134CHK2027004189,1,2026-10-29T00:00:00.000,000000000714261,1000,Rooted Cincinnati LLC
+2027,4,161,"Comm Dvlp, Office Of The Director",050,General,7451,"Refunds, Awards, Indemnities",AD134CHK2027004193,1,2026-10-29T00:00:00.000,000000000714269,1000,United A&A Midwest LLC
+2027,4,265,Primary Health Care - H.C.,446,Health Network,7341,Medical And Surgical Supplies,AD134CHK2027004257,26,2026-10-29T00:00:00.000,000000000714275,22.18,"Cardinal Health 411, Inc."
+2027,4,265,Primary Health Care - H.C.,350,Public Health Research,7341,Medical And Surgical Supplies,AD134CHK2027004257,27,2026-10-29T00:00:00.000,000000000714275,129.79,"Cardinal Health 411, Inc."
+2027,4,265,Primary Health Care - H.C.,446,Health Network,7341,Medical And Surgical Supplies,AD134CHK2027004257,28,2026-10-29T00:00:00.000,000000000714275,32.26,"Cardinal Health 411, Inc."
+2027,4,265,Primary Health Care - H.C.,446,Health Network,7341,Medical And Surgical Supplies,AD134CHK2027004257,29,2026-10-29T00:00:00.000,000000000714275,1766.11,"Cardinal Health 411, Inc."
+2027,4,265,Primary Health Care - H.C.,446,Health Network,7341,Medical And Surgical Supplies,AD134CHK2027004257,30,2026-10-29T00:00:00.000,000000000714275,28.05,"Cardinal Health 411, Inc."
+2027,4,265,Primary Health Care - H.C.,446,Health Network,7341,Medical And Surgical Supplies,AD134CHK2027004257,31,2026-10-29T00:00:00.000,000000000714275,3.85,"Cardinal Health 411, Inc."
+2027,4,265,Primary Health Care - H.C.,446,Health Network,7341,Medical And Surgical Supplies,AD134CHK2027004257,32,2026-10-29T00:00:00.000,000000000714275,225.9,"Cardinal Health 411, Inc."
+2027,4,265,Primary Health Care - H.C.,446,Health Network,7341,Medical And Surgical Supplies,AD134CHK2027004257,33,2026-10-29T00:00:00.000,000000000714275,3017.95,"Cardinal Health 411, Inc."
+2027,4,265,Primary Health Care - H.C.,446,Health Network,7341,Medical And Surgical Supplies,AD134CHK2027004257,34,2026-10-29T00:00:00.000,000000000714275,15.06,"Cardinal Health 411, Inc."
+2027,4,265,Primary Health Care - H.C.,446,Health Network,7341,Medical And Surgical Supplies,AD134CHK2027004257,35,2026-10-29T00:00:00.000,000000000714275,6.22,"Cardinal Health 411, Inc."
+2027,4,265,Primary Health Care - H.C.,446,Health Network,7341,Medical And Surgical Supplies,AD134CHK2027004257,36,2026-10-29T00:00:00.000,000000000714275,496.96,"Cardinal Health 411, Inc."

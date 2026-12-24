@@ -1,0 +1,31 @@
+vendor_number,vendor_name,unit_number,description,voucher_number,invoice,invoice_date,reference,payment_date,grant_id,cfda_number,amount,gross_amount,period
+40039,Barnet Town Treasurer,8100,Agency of Transportation,143944,2433BARN,2003-06-27T00:00:00.000,486856,2003-07-09T00:00:00.000,,,13644.18,,2003_2
+39990,Bennington Town Treasurer,7110,Housing & Comm Affairs,2660,PYMPG0025/02MP-REQ#3,2003-05-21T00:00:00.000,486863,2003-07-09T00:00:00.000,,,3270.00,,2003_2
+40442,Brandon Town Clerk,9150,Vt Housing & Conserv Board,1901,69-200-081-7803,2003-07-08T00:00:00.000,486671,2003-07-09T00:00:00.000,,,14,,2003_2
+41166,Benson Town School District,1105,Information & Innovation,416,C00012746,2003-04-02T00:00:00.000,482630,2003-07-01T00:00:00.000,,,3010.00,,2003_2
+40959,Burlington City School District,1260,State Treasurer-Gov'tal,13511,refund/local share,2003-06-30T00:00:00.000,482590,2003-07-01T00:00:00.000,,,243.8,,2003_2
+40814,Cornwall Town School District,1260,State Treasurer-Gov'tal,13514,refund/local share,2003-06-30T00:00:00.000,482595,2003-07-01T00:00:00.000,,,176.68,,2003_2
+41312,Grafton Town School District,1260,State Treasurer-Gov'tal,13519,refund/local share,2003-06-30T00:00:00.000,482597,2003-07-01T00:00:00.000,,,49.25,,2003_2
+41043,Grand Isle Town School District,1260,State Treasurer-Gov'tal,13517,refund - local share,2003-06-30T00:00:00.000,482598,2003-07-01T00:00:00.000,,,67.68,,2003_2
+41163,Greensboro Town School District,1260,State Treasurer-Gov'tal,13507,refund - local share,2003-06-30T00:00:00.000,482599,2003-07-01T00:00:00.000,,,639.68,,2003_2
+41295,Jamaica Town School District,1260,State Treasurer-Gov'tal,13516,REFUND/LOCAL SHARE,2003-06-30T00:00:00.000,482601,2003-07-01T00:00:00.000,,,85.02,,2003_2
+41210,Rutland Town School District,1260,State Treasurer-Gov'tal,13510,refund/local share,2003-06-30T00:00:00.000,482604,2003-07-01T00:00:00.000,,,605.47,,2003_2
+40965,South Burlington City School District,1260,State Treasurer-Gov'tal,13508,refund - local share,2003-06-30T00:00:00.000,482605,2003-07-01T00:00:00.000,,,637.09,,2003_2
+41050,South Hero Town School District,1260,State Treasurer-Gov'tal,13513,refund-local share,2003-06-30T00:00:00.000,482606,2003-07-01T00:00:00.000,,,197.28,,2003_2
+40245,ST Albans City Treasurer,1167,BGS Property Management,3318,26042010-,2003-05-26T00:00:00.000,20537,2003-07-01T00:00:00.000,,,1331.96,,2003_2
+40245,ST Albans City Treasurer,1168,BGS Fee for Space,22102,26049050-,2003-06-01T00:00:00.000,20537,2003-07-01T00:00:00.000,,,1331.96,,2003_2
+40245,ST Albans City Treasurer,1168,BGS Fee for Space,22103,23048045-,2003-05-26T00:00:00.000,20537,2003-07-01T00:00:00.000,,,1331.96,,2003_2
+40069,ST Johnsbury Town Treasurer,1168,BGS Fee for Space,22104,03401100-,2003-05-19T00:00:00.000,20535,2003-07-01T00:00:00.000,,,236.18,,2003_2
+40069,ST Johnsbury Town Treasurer,1168,BGS Fee for Space,22105,971,2003-04-28T00:00:00.000,20535,2003-07-01T00:00:00.000,,,236.18,,2003_2
+41378,West Windsor Town School District,1260,State Treasurer-Gov'tal,13515,refund - local share,2003-06-30T00:00:00.000,482614,2003-07-01T00:00:00.000,,,93.12,,2003_2
+41393,Weston Town School District,1260,State Treasurer-Gov'tal,13512,refund-local share,2003-06-30T00:00:00.000,482615,2003-07-01T00:00:00.000,,,227.01,,2003_2
+40170,Williston Town Treasurer,2140,Public Safety,28203,CHIP,2003-06-05T00:00:00.000,20536,2003-07-01T00:00:00.000,,,2880.61,,2003_2
+40616,Brattleboro Town Treasurer,6130,"Forest, Parks & Recreation",22030,PY-TREES-02-TLC-MG7,2003-06-20T00:00:00.000,482865,2003-07-02T00:00:00.000,,,200,,2003_2
+40897,Danville Town School District,6130,"Forest, Parks & Recreation",22034,PY-TREES-02-TLC-PL9,2003-06-10T00:00:00.000,482897,2003-07-02T00:00:00.000,,,1137.50,,2003_2
+40638,Halifax Town Clerk,2140,Public Safety,27530,Radiological Officer Stipend,2003-06-09T00:00:00.000,482930,2003-07-02T00:00:00.000,,,500,,2003_2
+40647,Newfane Town Treasurer,6130,"Forest, Parks & Recreation",22043,PY-02-TLC-MG15,2003-06-14T00:00:00.000,482995,2003-07-02T00:00:00.000,,,200,,2003_2
+41136,North Country Union High School Dist #22,3160,Aging and Disabilities,29069,PY 4746-Christopher Sargent,2002-08-12T00:00:00.000,482996,2003-07-02T00:00:00.000,,,25,,2003_2
+40279,North Hero Town Treasurer,6130,"Forest, Parks & Recreation",22026,WATER-ACCT 11-02-43,2003-07-01T00:00:00.000,482997,2003-07-02T00:00:00.000,,,3375.00,,2003_2
+40279,North Hero Town Treasurer,6130,"Forest, Parks & Recreation",22027,WATER-ACCT 03-01-13,2003-07-01T00:00:00.000,482997,2003-07-02T00:00:00.000,,,3375.00,,2003_2
+40584,Plainfield Town Treasurer,6130,"Forest, Parks & Recreation",22047,PY-TREES-02-TLC-PM3,2003-06-20T00:00:00.000,483010,2003-07-02T00:00:00.000,,,980,,2003_2
+40691,Bethel Town Clerk,8100,Agency of Transportation,142497,TEMPUSEPAR4,2003-06-23T00:00:00.000,483265,2003-07-03T00:00:00.000,,,14,,2003_2

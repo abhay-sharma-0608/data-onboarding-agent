@@ -1,0 +1,27 @@
+[
+ {"name":"distributor register","columns":[
+  ["Invoice No.","order_id",["INV/24/001","INV/24/002"]],["Inv Dt","order_date",["05-04-2024","06-04-2024"]],
+  ["Party Name","customer_name",["Gupta Stores","Verma & Sons"]],["GST No","gstin",["07ABCDE1234F1Z5","27PQRSX5678K1Z2"]],
+  ["Particulars","product_name",["Basmati Rice 5kg","Toor Dal 1kg"]],["Qty.","quantity",["10","4"]],
+  ["Rate","unit_price",["450","160"]],["Net Amt","total_amount",["4,500","640"]]]},
+ {"name":"hinglish shop sheet","columns":[
+  ["Tareekh","order_date",["5/4/25","6/4/25"]],["Grahak ka Naam","customer_name",["Asha Devi","Ravi Kumar"]],
+  ["Mobile","phone",["9876543210","9123456789"]],["Saman","product_name",["Atta","Sugar"]],
+  ["Kitna","quantity",["2 kg","5 kg"]],["Bhav","unit_price",["40","45"]],["Kul Rakam","total_amount",["80","225"]],
+  ["Baki / Jama","payment_status",["Baki","Jama"]]]},
+ {"name":"website export","columns":[
+  ["orderId","order_id",["10001","10002"]],["createdAt","order_date",["2025-01-04 10:22:01","2025-01-05 11:02:45"]],
+  ["billingFullName","customer_name",["Neha Singh","Arjun Rao"]],["billingEmail","email",["n@x.com","a@y.in"]],
+  ["billingPhone","phone",["+919876543210","+919123456789"]],["shippingPostcode","pincode",["122001","560001"]],
+  ["lineItemTitle","product_name",["Blue Kurta","Black Jeans"]],["lineItemQty","quantity",["1","2"]],
+  ["financialStatus","payment_status",["paid","pending"]],["utmSource",null,["instagram","google"]]]},
+ {"name":"misspelled branch file","columns":[
+  ["Custmer Name","customer_name",["Kiran Traders","Om Agencies"]],["Adress","address",["12 MG Road","4 Civil Lines"]],
+  ["Citty","city",["Gurugram","Jaipur"]],["State","state",["Haryana","Rajasthan"]],["PIN","pincode",["122001","302001"]],
+  ["Prodct","product_name",["Soap","Shampoo"]],["Quantiy","quantity",["12","6"]],["Remarks",null,["urgent","call first"]]]},
+ {"name":"ambiguous headers","columns":[
+  ["Name","customer_name",["Sunita Sharma","Imran Khan"]],["Contact","phone",["9811112222","9822223333"]],
+  ["Mail","email",["s@x.com","i@y.com"]],["Description","product_name",["LED Bulb 9W","Extension Board"]],
+  ["Nos","quantity",["3","1"]],["Value","total_amount",["297","350"]],["Status","payment_status",["Paid","Due"]],
+  ["Sr No",null,["1","2"]]]}
+]

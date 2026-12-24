@@ -1,0 +1,31 @@
+Lembar,ID_Pesanan,ID_Pelanggan,Produk,Kategori,Jumlah_Pack,Harga_Satuan,Subtotal,Hari_Antar_Ambil_Catatan,Metode_Serah,Kategori_Lokasi,Status_Bayar,Tipe_Bayar
+L1,L1-01,C002,Bakmie,Mie,2,5000,10000,,Diantar,Rumah/Perumahan,Lunas,QRIS
+L1,L1-01,C002,Tumis Tahu,Tumisan,1,5000,5000,,Diantar,Rumah/Perumahan,Lunas,QRIS
+L1,L1-02,C003,Tumis Tahu,Tumisan,1,5000,5000,,Diantar,Kos/Hunian,Lunas,QRIS
+L1,L1-02,C003,Sayur Asam,Sayur Berkuah,1,5000,5000,,Diantar,Kos/Hunian,Lunas,QRIS
+L1,L1-03,C004,Bakmie,Mie,1,5000,5000,,Diantar,Kos/Hunian,Lunas,Cash
+L1,L1-03,C004,Tumis Tahu,Tumisan,1,5000,5000,,Diantar,Kos/Hunian,Lunas,Cash
+L1,L1-04,C005,Bakmie,Mie,2,5000,10000,,Diambil,Kampus,Lunas,QRIS
+L1,L1-05,C006,Tumis Kangkung,Tumisan,1,5000,5000,,Tidak dicatat,Rumah/Perumahan,Lunas,QRIS
+L1,L1-05,C006,Tumis Tahu,Tumisan,1,5000,5000,,Tidak dicatat,Rumah/Perumahan,Lunas,QRIS
+L1,L1-06,C007,Tumis Kangkung,Tumisan,1,5000,5000,,Tidak dicatat,Tidak dicatat,Lunas,QRIS
+L1,L1-06,C007,Tumis Tahu,Tumisan,1,5000,5000,,Tidak dicatat,Tidak dicatat,Lunas,QRIS
+L1,L1-07,C001,Sayur Sop,Sayur Berkuah,1,5000,5000,,Tidak dicatat,Kos/Hunian,Lunas,QRIS
+L1,L1-07,C001,Sayur Asam,Sayur Berkuah,1,5000,5000,,Tidak dicatat,Kos/Hunian,Lunas,QRIS
+L1,L1-07,C001,Sayur Lodeh,Sayur Berkuah,1,5000,5000,,Tidak dicatat,Kos/Hunian,Lunas,QRIS
+L1,L1-08,C008,Bakmie,Mie,2,5000,10000,,Tidak dicatat,Tidak dicatat,Lunas,QRIS
+L1,L1-09,C009,Bakmie,Mie,1,5000,5000,,Diantar,Kos/Hunian,Lunas,QRIS
+L1,L1-09,C009,Sayur Sop,Sayur Berkuah,1,5000,5000,,Diantar,Kos/Hunian,Lunas,QRIS
+L1,L1-09,C009,Tumis Tahu,Tumisan,1,5000,5000,,Diantar,Kos/Hunian,Lunas,QRIS
+L1,L1-10,C010,Tumis Kangkung,Tumisan,1,5000,5000,,Diambil,Kampus,Lunas,QRIS
+L1,L1-10,C010,Tumis Tahu,Tumisan,1,5000,5000,,Diambil,Kampus,Lunas,QRIS
+L2,L2-01,C001,Sayur Sop,Sayur Berkuah,1,5000,5000,Minggu,Tidak dicatat,Kos/Hunian,Lunas,QRIS
+L2,L2-01,C001,Tumis Kangkung,Tumisan,1,5000,5000,Minggu,Tidak dicatat,Kos/Hunian,Lunas,QRIS
+L2,L2-01,C001,Sayur Bayam,Sayur Berkuah,1,5000,5000,Selasa,Tidak dicatat,Kos/Hunian,Lunas,QRIS
+L2,L2-01,C001,Sayur Sop,Sayur Berkuah,1,5000,5000,Selasa,Tidak dicatat,Kos/Hunian,Lunas,QRIS
+L2,L2-02,C011,Bakmie,Mie,1,5000,5000,,Diantar,Kos/Hunian,Lunas,QRIS
+L2,L2-02,C011,Tumis Tahu,Tumisan,1,5000,5000,,Diantar,Kos/Hunian,Lunas,QRIS
+L2,L2-03,C012,Sayur Sop,Sayur Berkuah,2,5000,10000,,Diantar,Rumah/Perumahan,Lunas,QRIS
+L2,L2-03,C012,Bakmie,Mie,2,5000,10000,,Diantar,Rumah/Perumahan,Lunas,QRIS
+L2,L2-04,C013,Tumis Kangkung,Tumisan,2,5000,10000,,Diantar,Rumah/Perumahan,Lunas,QRIS
+L2,L2-04,C013,Tumis Tahu,Tumisan,1,5000,5000,,Diantar,Rumah/Perumahan,Lunas,QRIS

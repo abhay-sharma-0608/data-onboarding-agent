@@ -1,0 +1,30 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+credentials*.json
+secrets*
+
+# Local data
+*.sqlite
+*.sqlite-*
+*.sqlite3
+results.csv
+rules-results.csv
+answers*.xlsx
+
+# Test files whose licence is not confirmed
+data/3[1-7]-*
+
+# Tools
+.venv/
+__pycache__/
+.pytest_cache/
+node_modules/
+.next/
+.vercel/
+*.tsbuildinfo
+.DS_Store
